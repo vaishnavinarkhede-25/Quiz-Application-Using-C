@@ -50,14 +50,16 @@ CREATE TABLE IF NOT EXISTS questions (
 
 CREATE TABLE IF NOT EXISTS results (
     result_id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
+    player_name VARCHAR(100) NOT NULL,
     category_id INT NOT NULL,
-    score INT NOT NULL,
     total_questions INT NOT NULL,
+    correct_answers INT NOT NULL,
+    wrong_answers INT NOT NULL,
+    score INT NOT NULL,
     percentage DECIMAL(5,2),
     attempted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(user_id),
-    FOREIGN KEY (category_id) REFERENCES categories(category_id)
+    FOREIGN KEY (category_id)
+        REFERENCES categories(category_id)
 );
 
 -- ==========================================
